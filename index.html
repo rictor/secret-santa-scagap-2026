@@ -68,6 +68,7 @@ h1 span{display:block}.a{font-size:clamp(54px,18vw,176px)}.b{font-size:clamp(26p
 .tag span{display:block;font-weight:700;font-size:13px;color:#8a6a2c}
 .tag b{display:block;font:900 24px/1.12 Merriweather,Georgia,serif;margin-top:6px}
 </style>
+<div class="left">
 <header class="hero"><div class="wrap">
   <svg class="logo" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="41" fill="#0a1230" stroke="#c6a15b" stroke-width="1.5"/><text x="42" y="48" text-anchor="middle" font-family="Merriweather,Georgia,serif" font-weight="900" font-size="17" fill="#fff">Scagap</text><text x="42" y="62" text-anchor="middle" font-family="Manrope,sans-serif" font-size="7" fill="#c6a15b" letter-spacing="1.5">1972</text></svg>
   <div class="hrow">
@@ -87,11 +88,12 @@ h1 span{display:block}.a{font-size:clamp(54px,18vw,176px)}.b{font-size:clamp(26p
 </div></header>
 <section class="sec"><div class="wrap">
   <div class="facts">
-    <div class="tagw"><div class="tag"><span>data</span><b>19 dicembre 2027</b></div></div>
+    <div class="tagw"><div class="tag"><span>data</span><b>19 dicembre 2026</b></div></div>
     <div class="tagw"><div class="tag"><span>luogo</span><b>casa di Annina e Robi, Senago</b></div></div>
     <div class="tagw"><div class="tag"><span>prezzo</span><b>max 25 euro</b></div></div>
   </div>
 </div></section>
+</div>
 
 <style>
 .wheel{display:flex;flex-wrap:nowrap;gap:clamp(5px,1.6vw,22px);justify-content:center;padding:30px 0 12px}
@@ -121,14 +123,55 @@ h1 span{display:block}.a{font-size:clamp(54px,18vw,176px)}.b{font-size:clamp(26p
 .plate small{display:block;margin-top:6px;font:700 clamp(12px,3.2vw,15px)/1.1 Manrope,sans-serif;color:var(--gold2)}
 .row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:22px}
 .foot{padding:30px 0 90px;text-align:center;font-size:14px;color:var(--gold2)}
+.slot{width:clamp(200px,58vw,270px);aspect-ratio:3/5;margin:12px auto 0;border:3px dashed var(--gold);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--gold2);background:rgba(10,18,48,.35)}
+.slot span{font:900 64px/1 Merriweather,Georgia,serif}.slot small{font-weight:700}
+.slot.busy{animation:pulse .9s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.03);border-color:#fff}}
+/* TV / schermi larghi: tutto fisso in una schermata, senza scorrere. L'unita' u e' 1% dell'altezza (scala sul 16:9) */
+@media (min-width:900px) and (min-aspect-ratio:3/2){
+:root{--u:min(1vh,.5625vw)}
+html{height:100%}
+body{height:100vh;overflow:hidden;display:grid;grid-template-columns:calc(var(--u)*63) calc(var(--u)*110);grid-template-rows:auto 1fr;justify-content:center;column-gap:calc(var(--u)*2);font-size:calc(var(--u)*2)}
+.mq{grid-column:1/-1;font-size:calc(var(--u)*1.6);padding:calc(var(--u)*1) 0}
+.wrap{max-width:none;padding:0}.sec,.hero{padding:0}
+.foot{display:none}
+.left{grid-column:1;grid-row:2;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*2.4);min-height:0;padding-left:calc(var(--u)*2.5);padding-right:calc(var(--u)*1)}
+.right{grid-column:2;grid-row:2;min-height:0;padding-top:calc(var(--u)*1)}
+.logo{width:calc(var(--u)*6.5);margin-bottom:calc(var(--u)*1.2)}
+.hrow{flex-direction:column;align-items:flex-start;gap:calc(var(--u)*1.2)}
+.cal{order:-1;flex:0 0 auto;width:calc(var(--u)*15)}
+h1{text-shadow:calc(var(--u)*.5) calc(var(--u)*.5) 0 var(--gold)}
+.a{font-size:calc(var(--u)*12.5)}.b{font-size:calc(var(--u)*5.6);margin-top:.12em}
+.facts{grid-template-columns:1fr;gap:calc(var(--u)*2);padding:0 calc(var(--u)*1)}
+.tag{padding:calc(var(--u)*1.3) calc(var(--u)*2) calc(var(--u)*1.1)}
+.tag span{font-size:calc(var(--u)*1.5)}.tag b{font-size:calc(var(--u)*2.7);margin-top:calc(var(--u)*.3)}
+.stage{padding:0;display:flex;flex-direction:column;align-items:center;height:100%}
+.stage h2{order:1;font-size:calc(var(--u)*4.6);text-shadow:calc(var(--u)*.35) calc(var(--u)*.35) 0 var(--gold)}
+.bigzone{order:2;height:calc(var(--u)*49);margin-top:calc(var(--u)*2);display:flex;flex-direction:column;align-items:center}
+.wheel{order:3;padding:calc(var(--u)*1.5) 0 calc(var(--u)*.4);gap:calc(var(--u)*2)}
+.lead{order:4;font-size:calc(var(--u)*2);min-height:calc(var(--u)*3);margin:calc(var(--u)*1) 0 0}
+.row{order:5;margin-top:calc(var(--u)*1.2);gap:calc(var(--u)*2)}
+.av{flex:0 0 calc(var(--u)*11.2)}.av b{font-size:calc(var(--u)*1.8);margin-top:calc(var(--u)*.7)}
+.num{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);font-size:calc(var(--u)*1.5);line-height:calc(var(--u)*2.3);top:calc(var(--u)*-.8);left:calc(var(--u)*-.8);border-width:calc(var(--u)*.25)}
+.bigcard,.slot{width:auto;height:calc(var(--u)*36);aspect-ratio:3/5;margin:0 auto}
+.slot span{font-size:calc(var(--u)*9)}.slot small{font-size:calc(var(--u)*1.8)}
+.big{margin:0}
+.plate{margin-top:calc(var(--u)*1.6);width:calc(var(--u)*34);max-width:none;padding:calc(var(--u)*.8) 0 calc(var(--u)*.7)}
+.plate b{font-size:calc(var(--u)*4.2)}.plate small{font-size:calc(var(--u)*1.8);margin-top:calc(var(--u)*.5)}
+button,.btn{font-size:calc(var(--u)*2.2);min-height:calc(var(--u)*5.4);padding:0 calc(var(--u)*2.6);border-width:calc(var(--u)*.3);border-radius:calc(var(--u)*1.2);box-shadow:calc(var(--u)*.5) calc(var(--u)*.5) 0 var(--deep)}
+.go{font-size:calc(var(--u)*2.6);padding:0 calc(var(--u)*3.4)}
+}
 </style>
-<section class="sec"><div class="wrap stage">
+<section class="sec right"><div class="wrap stage">
   <h2>i tarocchi di Scagap</h2>
   <div class="wheel" id="avs"></div>
   <p class="lead" id="lead" aria-live="polite"></p>
+  <div class="bigzone">
+    <div class="slot" id="slot" aria-hidden="true"><span>?</span><small>la carta esce qui</small></div>
   <div class="big" id="cur" aria-live="polite" hidden>
     <div class="bigcard" id="curCard"></div>
     <div class="plate"><b id="curName"></b><small id="curTitle"></small></div>
+  </div>
   </div>
   <div class="row"><button class="go" id="nextBtn" type="button"></button><button id="resetBtn" type="button">rimescola il mazzo</button></div>
 </div></section>
@@ -244,7 +287,9 @@ let tried=false;
 const tryPlay=()=>{if(tried)return;tried=true;const p=au.play();if(p&&p.then)p.then(()=>{started=true}).catch(()=>{$('gate').hidden=false})};
 au.addEventListener('canplay',tryPlay);
 if(au.error)$('gate').hidden=true;else if(au.readyState>=3)tryPlay();
-$('enter').addEventListener('click',()=>{unlock();au.play().catch(()=>{});$('gate').hidden=true});
+/* se dopo un attimo non sta suonando (autoplay bloccato, soprattutto su iPhone) mostra comunque il tasto di ingresso */
+setTimeout(()=>{if(!started&&au.paused&&!au.error)$('gate').hidden=false},1500);
+$('enter').addEventListener('click',()=>{unlock();const p=au.play();if(p&&p.then)p.then(()=>{started=true}).catch(()=>{});$('gate').hidden=true});
 
 $('rays').innerHTML=Array.from({length:16},(_,i)=>`<path transform="rotate(${i*22.5})" d="M-4.5 -46L0 -59L4.5 -46z" fill="#c6a15b"/>`).join('');
 if(CALENDA){$('face').innerHTML=`<img alt="" src="${CALENDA}">`;$('face').classList.add('has')}
@@ -258,7 +303,7 @@ function render(){
     el.classList.toggle('up',p<=idx);el.classList.toggle('gone',p<idx);el.classList.toggle('win',!busy&&p===idx);
     num.hidden=p>idx;num.textContent=p+1});
   const show=idx>=0&&!busy,was=!$('cur').hidden&&$('curName').textContent===cur;
-  $('cur').hidden=!show;
+  $('cur').hidden=!show;$('slot').hidden=show;$('slot').classList.toggle('busy',busy);
   if(show){$('curName').textContent=cur;$('curTitle').textContent=CARDS[cur][1];$('curCard').innerHTML=card(cur);
     if(!was&&!reduce){$('cur').classList.remove('in');void $('cur').offsetWidth;$('cur').classList.add('in')}}
   $('lead').textContent=busy?'la boutique consulta gli astri...':idx<0?'il mazzo è coperto. premi: decide Math.random(), non la boutique.':idx<N-1?'la carta ha parlato. passerella, scegli il regalo, niente rimborsi.':'ultima carta. il destino dice: i regali migliori sono già stati presi.';
@@ -287,6 +332,12 @@ $('resetBtn').addEventListener('click',()=>{
   clearTimeout(armT);armed=false;S={order:shuffle(),idx:-1};save();stopVoice();render();
 });
 render();
+/* tastiera / telecomando: spazio, invio o freccia destra = prossima carta; f = schermo intero */
+document.addEventListener('keydown',e=>{
+  if(!$('gate').hidden||(e.target.closest&&e.target.closest('button')))return;
+  if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go()}
+  else if(e.key==='f'||e.key==='F'){const d=document;if(d.fullscreenElement)d.exitFullscreen();else if(d.documentElement.requestFullscreen)d.documentElement.requestFullscreen().catch(()=>{})}
+});
 }
 </script>
 </body>
