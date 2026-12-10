@@ -124,24 +124,24 @@ h1 span{display:block}.a{font-size:clamp(54px,18vw,176px)}.b{font-size:clamp(26p
 .row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:22px}
 .foot{padding:30px 0 90px;text-align:center;font-size:14px;color:var(--gold2)}
 .slot{width:clamp(200px,58vw,270px);aspect-ratio:3/5;margin:12px auto 0;border:3px dashed var(--gold);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--gold2);background:rgba(10,18,48,.35)}
-.slot span{font:900 64px/1 Merriweather,Georgia,serif}.slot small{font-weight:700}
+.slot svg{width:100%;height:100%;display:block;opacity:.2;border-radius:6px}
 .slot.busy{animation:pulse .9s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.03);border-color:#fff}}
 /* TV / schermi larghi: tutto fisso in una schermata, senza scorrere. L'unita' u e' 1% dell'altezza (scala sul 16:9) */
 @media (min-width:900px) and (min-aspect-ratio:3/2){
 :root{--u:min(1vh,.5625vw)}
 html{height:100%}
-body{height:100vh;overflow:hidden;display:grid;grid-template-columns:calc(var(--u)*63) calc(var(--u)*110);grid-template-rows:auto 1fr;justify-content:center;column-gap:calc(var(--u)*2);font-size:calc(var(--u)*2)}
+body{height:100vh;overflow:hidden;display:grid;grid-template-columns:calc(var(--u)*76) calc(var(--u)*98);grid-template-rows:auto 1fr;justify-content:center;column-gap:calc(var(--u)*2);font-size:calc(var(--u)*2)}
 .mq{grid-column:1/-1;font-size:calc(var(--u)*1.6);padding:calc(var(--u)*1) 0}
 .wrap{max-width:none;padding:0}.sec,.hero{padding:0}
 .foot{display:none}
 .left{grid-column:1;grid-row:2;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*2.4);min-height:0;padding-left:calc(var(--u)*2.5);padding-right:calc(var(--u)*1)}
 .right{grid-column:2;grid-row:2;min-height:0;padding-top:calc(var(--u)*1)}
-.logo{width:calc(var(--u)*6.5);margin-bottom:calc(var(--u)*1.2)}
-.hrow{flex-direction:column;align-items:flex-start;gap:calc(var(--u)*1.2)}
-.cal{order:-1;flex:0 0 auto;width:calc(var(--u)*15)}
+.logo{width:calc(var(--u)*7);margin-bottom:calc(var(--u)*.5)}
+.hrow{flex-direction:row;align-items:center;justify-content:flex-start;gap:calc(var(--u)*3)}
+.cal{order:0;flex:0 0 auto;width:calc(var(--u)*18)}
 h1{text-shadow:calc(var(--u)*.5) calc(var(--u)*.5) 0 var(--gold)}
-.a{font-size:calc(var(--u)*12.5)}.b{font-size:calc(var(--u)*5.6);margin-top:.12em}
+.a{font-size:calc(var(--u)*13.5)}.b{font-size:calc(var(--u)*6);margin-top:.12em}
 .facts{grid-template-columns:1fr;gap:calc(var(--u)*2);padding:0 calc(var(--u)*1)}
 .tag{padding:calc(var(--u)*1.3) calc(var(--u)*2) calc(var(--u)*1.1)}
 .tag span{font-size:calc(var(--u)*1.5)}.tag b{font-size:calc(var(--u)*2.7);margin-top:calc(var(--u)*.3)}
@@ -154,7 +154,6 @@ h1{text-shadow:calc(var(--u)*.5) calc(var(--u)*.5) 0 var(--gold)}
 .av{flex:0 0 calc(var(--u)*11.2)}.av b{font-size:calc(var(--u)*1.8);margin-top:calc(var(--u)*.7)}
 .num{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);font-size:calc(var(--u)*1.5);line-height:calc(var(--u)*2.3);top:calc(var(--u)*-.8);left:calc(var(--u)*-.8);border-width:calc(var(--u)*.25)}
 .bigcard,.slot{width:auto;height:calc(var(--u)*36);aspect-ratio:3/5;margin:0 auto}
-.slot span{font-size:calc(var(--u)*9)}.slot small{font-size:calc(var(--u)*1.8)}
 .big{margin:0}
 .plate{margin-top:calc(var(--u)*1.6);width:calc(var(--u)*34);max-width:none;padding:calc(var(--u)*.8) 0 calc(var(--u)*.7)}
 .plate b{font-size:calc(var(--u)*4.2)}.plate small{font-size:calc(var(--u)*1.8);margin-top:calc(var(--u)*.5)}
@@ -167,7 +166,7 @@ button,.btn{font-size:calc(var(--u)*2.2);min-height:calc(var(--u)*5.4);padding:0
   <div class="wheel" id="avs"></div>
   <p class="lead" id="lead" aria-live="polite"></p>
   <div class="bigzone">
-    <div class="slot" id="slot" aria-hidden="true"><span>?</span><small>la carta esce qui</small></div>
+    <div class="slot" id="slot" aria-hidden="true"></div>
   <div class="big" id="cur" aria-live="polite" hidden>
     <div class="bigcard" id="curCard"></div>
     <div class="plate"><b id="curName"></b><small id="curTitle"></small></div>
@@ -294,6 +293,7 @@ $('enter').addEventListener('click',()=>{unlock();const p=au.play();if(p&&p.then
 $('rays').innerHTML=Array.from({length:16},(_,i)=>`<path transform="rotate(${i*22.5})" d="M-4.5 -46L0 -59L4.5 -46z" fill="#c6a15b"/>`).join('');
 if(CALENDA){$('face').innerHTML=`<img alt="" src="${CALENDA}">`;$('face').classList.add('has')}
 const BACK='<svg viewBox="0 0 60 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="90" fill="#0a1230"/><rect x="5" y="5" width="50" height="80" rx="3" fill="none" stroke="#c6a15b" stroke-width="1.2"/><g stroke="#c6a15b" stroke-width=".9" stroke-linecap="round">'+Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return`<path d="M${(30+Math.cos(a)*19).toFixed(1)} ${(45+Math.sin(a)*19).toFixed(1)}L${(30+Math.cos(a)*25).toFixed(1)} ${(45+Math.sin(a)*25).toFixed(1)}"/>`}).join('')+'</g><circle cx="30" cy="45" r="15" fill="none" stroke="#c6a15b" stroke-width="1.2"/><path d="M9 14a5 5 0 1 0 4 8 4 4 0 0 1-4-8zM51 76a5 5 0 1 1-4-8 4 4 0 0 0 4 8z" fill="#c6a15b"/><path d="M30 26l4 11 12 1-9 8 3 12-10-7-10 7 3-12-9-8 12-1z" fill="#c6a15b"/><text x="30" y="77" text-anchor="middle" font-family="Merriweather,Georgia,serif" font-weight="900" font-size="8" fill="#fff">S</text></svg>';
+$('slot').innerHTML=BACK;
 $('avs').innerHTML=NAMES.map(n=>`<div class="av" data-n="${n}"><div class="tc"><div class="flip"><div class="bk">${BACK}</div><div class="f">${card(n)}</div></div><i class="num" hidden></i></div><b>${n}</b></div>`).join('');
 const avs=()=>[...$('avs').children];
 
@@ -306,7 +306,7 @@ function render(){
   $('cur').hidden=!show;$('slot').hidden=show;$('slot').classList.toggle('busy',busy);
   if(show){$('curName').textContent=cur;$('curTitle').textContent=CARDS[cur][1];$('curCard').innerHTML=card(cur);
     if(!was&&!reduce){$('cur').classList.remove('in');void $('cur').offsetWidth;$('cur').classList.add('in')}}
-  $('lead').textContent=busy?'la boutique consulta gli astri...':idx<0?'il mazzo è coperto. premi: decide Math.random(), non la boutique.':idx<N-1?'la carta ha parlato. passerella, scegli il regalo, niente rimborsi.':'ultima carta. il destino dice: i regali migliori sono già stati presi.';
+  $('lead').textContent=busy?'gli astri stanno decidendo...':idx<0?'scelgono gli astri, non la boutique.':idx===0?'gli astri hanno parlato! prendi il tuo regalo.':idx<N-1?'gli astri hanno parlato! prendi un regalo o scambialo con uno già scartato.':'ultima carta. gli astri hanno parlato: prendi l\'ultimo regalo o scambialo con uno già scartato.';
   $('nextBtn').textContent=busy?'...':idx<0?'PESCA LA PRIMA CARTA':idx<N-1?'PROSSIMA CARTA':'ARCANI FINITI';
   $('nextBtn').disabled=busy||idx>=N-1;
   $('resetBtn').textContent=armed?'sicuro?? tocca di nuovo':'rimescola il mazzo';
